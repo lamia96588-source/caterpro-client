@@ -3,7 +3,7 @@
 CaterPro connects customers with catering businesses. Customers compare
 packages, book for an event date, and pay after the service is done.
 
-- Live site: added after the first deployment
+- Live site: https://caterpro-catering.vercel.app
 - API repository: [caterpro-server](https://github.com/lamia96588-source/caterpro-server)
 
 ## Key features
