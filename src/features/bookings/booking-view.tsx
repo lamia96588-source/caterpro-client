@@ -23,13 +23,13 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 interface Props {
   booking: BookingDetails;
-  /** The other side of the booking: the caterer or the customer. */
-  contact: { title: string; name: string; lines: string[] };
+  /** The other side of the booking. The admin sees both the caterer and the customer. */
+  contacts: { title: string; name: string; lines: string[] }[];
   /** Notices and buttons for this viewer. */
   children?: ReactNode;
 }
 
-export function BookingView({ booking, contact, children }: Props) {
+export function BookingView({ booking, contacts, children }: Props) {
   const isStopped = booking.status === "rejected" || booking.status === "cancelled";
   const facts = [
     ["Event type", booking.eventType],
@@ -49,6 +49,11 @@ export function BookingView({ booking, contact, children }: Props) {
       {booking.rejectionReason && (
         <p className="mb-6 rounded-lg bg-destructive/10 px-5 py-4">
           <strong className="font-semibold">Reason from the caterer:</strong> {booking.rejectionReason}
+        </p>
+      )}
+      {booking.cancellationReason && (
+        <p className="mb-6 rounded-lg bg-destructive/10 px-5 py-4">
+          <strong className="font-semibold">Cancelled by CaterPro:</strong> {booking.cancellationReason}
         </p>
       )}
       <div className="grid items-start gap-6 xl:grid-cols-[1.7fr_1fr]">
@@ -97,14 +102,16 @@ export function BookingView({ booking, contact, children }: Props) {
           <Panel title="Progress">
             <BookingProgress booking={booking} />
           </Panel>
-          <Panel title={contact.title}>
-            <p className="font-semibold">{contact.name}</p>
-            {contact.lines.map((line) => (
-              <p key={line} className="mt-1 break-words text-muted-foreground">
-                {line}
-              </p>
-            ))}
-          </Panel>
+          {contacts.map((contact) => (
+            <Panel key={contact.title} title={contact.title}>
+              <p className="font-semibold">{contact.name}</p>
+              {contact.lines.map((line) => (
+                <p key={line} className="mt-1 break-words text-muted-foreground">
+                  {line}
+                </p>
+              ))}
+            </Panel>
+          ))}
         </div>
       </div>
     </>

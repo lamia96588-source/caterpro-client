@@ -1,4 +1,4 @@
-import type { MenuItem, PackageSummary } from "@/features/packages/types";
+import type { Business, MenuItem, PackageSummary } from "@/features/packages/types";
 
 export type ManagerSummary = Record<
   | "packages"
@@ -17,7 +17,12 @@ interface ManagerFields {
   isAvailable: boolean;
   isHidden: boolean;
   isFeatured: boolean;
+  /** The manager account is deactivated. */
+  isSuspended?: boolean;
   bookingCount: number;
+  managerId: string;
+  /** Only in answers to the admin. */
+  business?: Business;
 }
 
 export interface ManagerPackageSummary extends PackageSummary, ManagerFields {

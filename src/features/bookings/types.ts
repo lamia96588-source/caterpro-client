@@ -24,6 +24,8 @@ export interface BookingSummary {
   _id: string;
   code: string;
   packageId: string;
+  customerId: string;
+  managerId: string;
   package: { name: string; image: string; pricePerPerson: number };
   eventType: string;
   eventAt: string;
@@ -43,6 +45,7 @@ export interface BookingDetails extends BookingSummary {
   package: BookingSummary["package"] & { menu: MenuItem[] };
   history: { status: BookingStatus; at: string }[];
   rejectionReason?: string;
+  cancellationReason?: string;
 }
 
 export interface Payment {
@@ -55,5 +58,8 @@ export interface Payment {
   method: string | null;
   status: PaymentStatus;
   createdAt: string;
+  paidAt: string | null;
   customer?: { name: string; email: string };
+  /** Only in answers to the admin. */
+  business?: Business;
 }

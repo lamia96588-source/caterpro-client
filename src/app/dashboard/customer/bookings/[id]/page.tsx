@@ -18,11 +18,13 @@ export default async function CustomerBooking({
   return (
     <BookingView
       booking={booking}
-      contact={{
-        title: "Your caterer",
-        name: business?.name ?? "Caterer",
-        lines: business ? [business.phone, business.address] : [],
-      }}
+      contacts={[
+        {
+          title: "Your caterer",
+          name: business?.name ?? "Caterer",
+          lines: business ? [business.phone, business.address] : [],
+        },
+      ]}
     >
       {booking.status === "pending" && (
         <ActionButton

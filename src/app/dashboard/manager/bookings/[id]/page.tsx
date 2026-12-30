@@ -16,11 +16,13 @@ export default async function ManagerBookingPage({
   return (
     <BookingView
       booking={booking}
-      contact={{
-        title: "Customer",
-        name: booking.customer?.name ?? "Deleted account",
-        lines: [booking.phone, ...(booking.customer ? [booking.customer.email] : [])],
-      }}
+      contacts={[
+        {
+          title: "Customer",
+          name: booking.customer?.name ?? "Deleted account",
+          lines: [booking.phone, ...(booking.customer ? [booking.customer.email] : [])],
+        },
+      ]}
     >
       <BookingActions booking={booking} path={path} />
     </BookingView>

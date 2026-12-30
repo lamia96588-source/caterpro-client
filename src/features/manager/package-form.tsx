@@ -88,9 +88,11 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 interface Props {
   categories: Category[];
   item?: ManagerPackage;
+  /** An admin may correct a package that belongs to a manager. */
+  area?: "manager" | "admin";
 }
 
-export function PackageForm({ categories, item }: Props) {
+export function PackageForm({ categories, item, area = "manager" }: Props) {
   const router = useRouter();
   const [isLeaving, startTransition] = useTransition();
   const {
@@ -112,12 +114,12 @@ export function PackageForm({ categories, item }: Props) {
     };
     try {
       const { _id } = await api<{ _id: string }>(
-        item ? `/api/manager/packages/${item._id}` : "/api/manager/packages",
+        `/api/${area}/packages${item ? `/${item._id}` : ""}`,
         { method: item ? "PUT" : "POST", body },
       );
       toast.success(item ? "The package was saved." : "The package was added.");
       startTransition(() => {
-        router.push(`/dashboard/manager/packages/${_id}`);
+        router.push(`/dashboard/${area}/packages/${_id}`);
         router.refresh();
       });
     } catch (error) {

@@ -14,6 +14,11 @@ const shared = {
   payment: { label: "Payment", cell: (row) => <BookingPaymentBadge booking={row} /> },
 } satisfies Record<string, Column<BookingSummary>>;
 
+const customer: Column<BookingSummary> = {
+  label: "Customer",
+  cell: (row) => <span className="font-semibold">{row.customer?.name ?? "Deleted account"}</span>,
+};
+
 const details = (path: string): Column<BookingSummary> => ({
   label: "Booking",
   cell: (row) => (
@@ -40,10 +45,6 @@ export function CustomerBookingsTable({ rows }: { rows: BookingSummary[] }) {
 
 export function ManagerBookingsTable({ rows }: { rows: BookingSummary[] }) {
   const { package: name, date, guests, total, status } = shared;
-  const customer: Column<BookingSummary> = {
-    label: "Customer",
-    cell: (row) => <span className="font-semibold">{row.customer?.name ?? "Deleted account"}</span>,
-  };
   const event: Column<BookingSummary> = {
     label: "Event",
     cell: (row) => (
@@ -58,6 +59,22 @@ export function ManagerBookingsTable({ rows }: { rows: BookingSummary[] }) {
       caption="Bookings from customers"
       rows={rows}
       columns={[customer, event, name, date, guests, total, status, details("/dashboard/manager/bookings")]}
+    />
+  );
+}
+
+const caterer: Column<BookingSummary> = {
+  label: "Caterer",
+  cell: (row) => row.business?.name ?? "No business name",
+};
+
+export function AdminBookingsTable({ rows }: { rows: BookingSummary[] }) {
+  const { package: name, date, total, status, payment } = shared;
+  return (
+    <DataTable
+      caption="Bookings"
+      rows={rows}
+      columns={[customer, caterer, name, date, total, status, payment, details("/dashboard/admin/bookings")]}
     />
   );
 }
