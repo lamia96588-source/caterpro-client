@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
+import { FoodImage } from "@/components/food-image";
 import { Notice } from "@/components/notice";
 import type { Category } from "@/features/packages/types";
 import { request } from "@/lib/http";
@@ -29,12 +29,10 @@ export async function Categories() {
             className="group flex h-full flex-col rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-muted">
-              <Image
+              <FoodImage
                 src={item.image}
-                alt=""
-                fill
                 sizes="(min-width: 1024px) 240px, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-104 motion-reduce:transition-none"
+                className="transition-transform duration-500 group-hover:scale-104 motion-reduce:transition-none"
               />
             </div>
             <h3 className="mt-3 text-lg leading-snug underline-offset-4 group-hover:underline">

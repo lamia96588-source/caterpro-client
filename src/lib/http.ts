@@ -17,11 +17,19 @@ export interface RequestOptions {
   token?: string;
 }
 
-/** Calls the Express API. Works on the server and in the browser. */
-export async function request<T>(
-  path: string,
-  { method = "GET", body, token }: RequestOptions = {},
-): Promise<T> {
+export interface PageMeta {
+  page: number;
+  limit: number;
+  total: number;
+  pages: number;
+}
+
+export interface Page<T> {
+  data: T[];
+  meta: PageMeta;
+}
+
+async function send(path: string, { method = "GET", body, token }: RequestOptions = {}) {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
@@ -37,7 +45,7 @@ export async function request<T>(
     throw new ApiError("We could not reach the server. Check your connection.", 0);
   }
 
-  if (response.status === 204) return undefined as T;
+  if (response.status === 204) return { data: undefined };
   const json = await response.json().catch(() => null);
   if (!response.ok) {
     throw new ApiError(
@@ -46,5 +54,14 @@ export async function request<T>(
       json?.error?.fields,
     );
   }
-  return json.data as T;
+  return json;
 }
+
+/** Calls the Express API. Works on the server and in the browser. */
+export async function request<T>(path: string, options?: RequestOptions): Promise<T> {
+  return (await send(path, options)).data;
+}
+
+/** For lists that come in pages. */
+export const requestPage = <T>(path: string, options?: RequestOptions): Promise<Page<T>> =>
+  send(path, options);

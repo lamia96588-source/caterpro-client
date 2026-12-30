@@ -16,3 +16,29 @@ export interface Category {
   image: string;
   packageCount: number;
 }
+
+export const COURSES = ["Appetizer", "Main Course", "Side Dish", "Dessert", "Beverage"] as const;
+
+export interface MenuItem {
+  id: string;
+  name: string;
+  description: string;
+  course: (typeof COURSES)[number];
+  image?: string;
+}
+
+export interface PackageDetails extends Omit<PackageSummary, "image"> {
+  description: string;
+  images: string[];
+  menu: MenuItem[];
+  extras: string[];
+  business?: Business;
+}
+
+export interface Business {
+  name: string;
+  description: string;
+  phone: string;
+  address: string;
+  image: string;
+}

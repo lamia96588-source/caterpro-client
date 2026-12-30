@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { FoodImage } from "@/components/food-image";
 import { buttonVariants } from "@/components/ui/button";
 import { formatBdt } from "@/lib/format";
 import type { PackageSummary } from "./types";
@@ -8,12 +8,10 @@ export function PackageCard({ item }: { item: PackageSummary }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg hover:shadow-primary/10">
       <div className="relative aspect-4/3 overflow-hidden bg-muted">
-        <Image
+        <FoodImage
           src={item.image}
-          alt=""
-          fill
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-104 motion-reduce:transition-none"
+          className="transition-transform duration-500 group-hover:scale-104 motion-reduce:transition-none"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
