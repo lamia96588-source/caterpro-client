@@ -17,6 +17,7 @@ const tabs = [
   ["pending", "Pending"],
   ["active", "Confirmed"],
   ["completed", "Completed"],
+  ["unpaid", "Awaiting payment"],
   ["rejected", "Rejected"],
   ["cancelled", "Cancelled"],
 ] as const;
