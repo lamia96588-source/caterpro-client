@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The site has one light theme, so dark: styles must not follow the device */
+@custom-variant dark (&:is(.dark *));
+
 /*
  * CaterPro identity: aubergine and pistachio on porcelain.
  * Components use these tokens only, never a raw colour.

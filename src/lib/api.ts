@@ -1,17 +1,5 @@
 import { authClient } from "@/features/auth/client";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-export class ApiError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-    /** Messages by field name, ready to show under form inputs. */
-    readonly fields: Record<string, string> = {},
-  ) {
-    super(message);
-  }
-}
+import { ApiError, request, type RequestOptions } from "./http";
 
 let cached: { token: string; expiresAt: number } | null = null;
 
@@ -30,38 +18,13 @@ async function getToken() {
   return cached.token;
 }
 
-interface Options {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
-  body?: unknown;
-}
-
-/** Calls a protected Express endpoint from the browser with a Better Auth JWT. */
-export async function api<T>(path: string, { method = "GET", body }: Options = {}) {
+/** Calls a protected endpoint from the browser with a Better Auth JWT. */
+export async function api<T>(path: string, options: Omit<RequestOptions, "token"> = {}) {
   const token = await getToken();
-
-  let response: Response;
   try {
-    response = await fetch(`${API_URL}${path}`, {
-      method,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        ...(body !== undefined && { "Content-Type": "application/json" }),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-  } catch {
-    throw new ApiError("We could not reach the server. Check your connection.", 0);
+    return await request<T>(path, { ...options, token });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) clearToken();
+    throw error;
   }
-
-  if (response.status === 204) return undefined as T;
-  const json = await response.json().catch(() => null);
-  if (!response.ok) {
-    if (response.status === 401) clearToken();
-    throw new ApiError(
-      json?.error?.message ?? "Something went wrong. Please try again.",
-      response.status,
-      json?.error?.fields,
-    );
-  }
-  return json.data as T;
 }
