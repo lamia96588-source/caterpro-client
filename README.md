@@ -3,8 +3,21 @@
 CaterPro connects customers with catering businesses. Customers compare
 packages, book for an event date, and pay after the service is done.
 
-This is the Next.js app. The REST API lives in
-[caterpro-server](https://github.com/lamia96588-source/caterpro-server).
+- Live site: added after the first deployment
+- API repository: [caterpro-server](https://github.com/lamia96588-source/caterpro-server)
+
+## Key features
+
+- **Packages:** search, category and price filters, sorting and pages. Each package shows its full menu and a fixed price per person.
+- **Booking:** the total is price times guests. The customer follows each step from request to completed event.
+- **Payment:** one card payment through Stripe, open only after the event is completed.
+- **Reviews:** customers rate a completed event. Reviews show on the package page and the home page.
+- **Notifications:** a bell and toasts for new requests, status changes and payments.
+- **CaterPro Assistant:** a Gemini chatbot that suggests real packages for an event, guest count and budget.
+- **Three dashboards:** Customer, Catering Manager and Admin, each closed to the other roles.
+- **Admin charts:** revenue per month, bookings by status, popular packages and more.
+- **Login:** email and password, or Google.
+- Works on phone, tablet and desktop, and with a keyboard.
 
 ## Run it
 
@@ -27,7 +40,26 @@ This is the Next.js app. The REST API lives in
 - CaterPro Assistant talks to the API only. The Stripe and Gemini keys are in the
   server's `.env`, never here.
 
-## Main packages
+## Deploy on Vercel
 
-next, react, tailwindcss, shadcn/ui with Base UI, better-auth, mongodb,
-react-hook-form, zod, motion, sonner, lucide-react
+Deploy the API first, because this site reads packages from it.
+
+1. Import this repository. Vercel finds Next.js by itself.
+2. Add every value from `.env.example`. `BETTER_AUTH_URL` is the address of this site and `NEXT_PUBLIC_API_URL` is the address of the API, both without a slash at the end.
+3. Use the same `MONGODB_URI` and `DB_NAME` as the API.
+4. In Google Cloud, add `<site address>/api/auth/callback/google` as a redirect URI.
+
+The functions run in Mumbai (`vercel.json`). Keep the database in the same region.
+
+## npm packages
+
+| Package | Used for |
+| --- | --- |
+| next, react, react-dom | The app |
+| tailwindcss, tw-animate-css, shadcn, @base-ui/react | Design and accessible components |
+| cn, class-variance-authority | Class names |
+| better-auth, mongodb | Login, sessions and tokens |
+| react-hook-form, @hookform/resolvers, zod | Forms and their checks |
+| motion | Animation |
+| sonner | Toasts |
+| lucide-react | Icons |
