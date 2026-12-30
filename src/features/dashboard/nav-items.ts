@@ -1,10 +1,14 @@
 import {
   CalendarCheck,
+  ChefHat,
   ClipboardList,
   LayoutDashboard,
+  Mail,
   Search,
   Soup,
+  Tags,
   UserRound,
+  UsersRound,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -32,5 +36,15 @@ export const navItems: Record<Role, NavItem[]> = {
     { href: "/dashboard/manager/payments", label: "Payments", icon: Wallet },
     { href: "/dashboard/manager/profile", label: "Profile", icon: UserRound },
   ],
-  admin: [{ href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard }],
+  admin: [
+    { href: "/dashboard/admin", label: "Overview", icon: LayoutDashboard },
+    { href: "/dashboard/admin/managers", label: "Catering managers", icon: ChefHat },
+    { href: "/dashboard/admin/customers", label: "Customers", icon: UsersRound },
+    { href: "/dashboard/admin/packages", label: "Packages", icon: Soup },
+    { href: "/dashboard/admin/categories", label: "Categories", icon: Tags },
+    { href: "/dashboard/admin/bookings", label: "Bookings", icon: ClipboardList },
+    { href: "/dashboard/admin/transactions", label: "Transactions", icon: Wallet },
+    { href: "/dashboard/admin/messages", label: "Messages", icon: Mail },
+    { href: "/dashboard/admin/profile", label: "Profile", icon: UserRound },
+  ],
 };
