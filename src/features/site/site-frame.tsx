@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AssistantChat } from "@/features/assistant/assistant-chat";
 import { Footer } from "./footer";
 import { Navbar } from "./navbar";
 
@@ -17,6 +18,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <AssistantChat />
     </>
   );
 }

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import { AssistantChat } from "@/features/assistant/assistant-chat";
 import { ROLE_LABELS, type Role } from "@/features/auth/roles";
 import { requireRole } from "@/features/auth/session";
 import { Logo } from "@/features/brand/logo";
 import { DashboardNav } from "@/features/dashboard/dashboard-nav";
 import { MobileDashboardNav } from "@/features/dashboard/mobile-dashboard-nav";
 import { PageSkeleton } from "@/features/dashboard/page-skeleton";
+import { NotificationBell } from "@/features/notifications/bell";
 import { UserMenu } from "@/features/site/user-menu";
 
 async function currentAccount() {
@@ -42,8 +44,10 @@ async function HeaderAccount() {
         >
           View website
         </Link>
+        {role !== "admin" && <NotificationBell />}
         <UserMenu name={name} email={email} image={image} />
       </div>
+      {role === "customer" && <AssistantChat isCompact />}
     </>
   );
 }
@@ -67,7 +71,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
             <HeaderAccount />
           </Suspense>
         </header>
-        <main className="flex-1 px-5 py-9 sm:px-8">
+        <main className="flex-1 px-5 pt-9 pb-24 sm:px-8">
           <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
         </main>
       </div>

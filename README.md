@@ -19,6 +19,14 @@ This is the Next.js app. The REST API lives in
 - For API calls the browser gets a 15-minute JWT. Express verifies it with the
   public keys at `/api/auth/jwks`.
 
+## Payment, notifications and chat
+
+- After an event is completed, the booking page opens Stripe Checkout. On return,
+  `/dashboard/customer/payments/complete` asks the API whether the payment is real.
+- The bell checks for news every minute and shows a toast when something changes.
+- CaterPro Assistant talks to the API only. The Stripe and Gemini keys are in the
+  server's `.env`, never here.
+
 ## Main packages
 
 next, react, tailwindcss, shadcn/ui with Base UI, better-auth, mongodb,

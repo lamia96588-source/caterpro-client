@@ -15,6 +15,7 @@ export interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   token?: string;
+  timeoutMs?: number;
 }
 
 export interface PageMeta {
@@ -29,7 +30,10 @@ export interface Page<T> {
   meta: PageMeta;
 }
 
-async function send(path: string, { method = "GET", body, token }: RequestOptions = {}) {
+async function send(
+  path: string,
+  { method = "GET", body, token, timeoutMs = 15_000 }: RequestOptions = {},
+) {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
@@ -39,7 +43,7 @@ async function send(path: string, { method = "GET", body, token }: RequestOption
         ...(body !== undefined && { "Content-Type": "application/json" }),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new ApiError("We could not reach the server. Check your connection.", 0);
