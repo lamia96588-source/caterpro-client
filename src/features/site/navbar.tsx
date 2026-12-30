@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { getUser } from "@/features/auth/session";
 import { Logo } from "@/features/brand/logo";
+import { NotificationBell } from "@/features/notifications/bell";
 import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
 import { UserMenu } from "./user-menu";
@@ -20,6 +21,7 @@ async function AccountArea() {
           >
             Dashboard
           </Link>
+          {user.role !== "admin" && <NotificationBell />}
           <UserMenu name={user.name} email={user.email} image={user.image} />
         </>
       ) : (

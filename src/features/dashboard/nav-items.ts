@@ -1,4 +1,5 @@
 import {
+  Bell,
   CalendarCheck,
   ChefHat,
   ClipboardList,
@@ -26,6 +27,7 @@ export const navItems: Record<Role, NavItem[]> = {
     { href: "/dashboard/customer/packages", label: "Explore packages", icon: Search },
     { href: "/dashboard/customer/bookings", label: "My bookings", icon: ClipboardList },
     { href: "/dashboard/customer/payments", label: "Payments", icon: Wallet },
+    { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
     { href: "/dashboard/customer/profile", label: "Profile", icon: UserRound },
   ],
   manager: [
@@ -34,6 +36,7 @@ export const navItems: Record<Role, NavItem[]> = {
     { href: "/dashboard/manager/bookings", label: "Booking requests", icon: ClipboardList },
     { href: "/dashboard/manager/events", label: "Events", icon: CalendarCheck },
     { href: "/dashboard/manager/payments", label: "Payments", icon: Wallet },
+    { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
     { href: "/dashboard/manager/profile", label: "Profile", icon: UserRound },
   ],
   admin: [
