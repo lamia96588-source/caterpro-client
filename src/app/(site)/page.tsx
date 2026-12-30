@@ -8,6 +8,7 @@ import {
 } from "@/features/home/featured-packages";
 import { Hero } from "@/features/home/hero";
 import { HowItWorks } from "@/features/home/how-it-works";
+import { Testimonials } from "@/features/home/testimonials";
 import { WhyCaterPro } from "@/features/home/why-caterpro";
 import { PartnerBanner } from "@/features/site/partner-banner";
 
@@ -38,6 +39,9 @@ export default function HomePage() {
       </section>
 
       <WhyCaterPro />
+      <Suspense>
+        <Testimonials />
+      </Suspense>
       <PartnerBanner />
     </>
   );

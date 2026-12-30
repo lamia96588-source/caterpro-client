@@ -8,6 +8,7 @@ import { getUser } from "@/features/auth/session";
 import { Gallery } from "@/features/packages/gallery";
 import { loadPackage } from "@/features/packages/load-package";
 import { MenuList } from "@/features/packages/menu-list";
+import { PackageReviews } from "@/features/reviews/package-reviews";
 import { formatBdt } from "@/lib/format";
 
 type Props = Pick<PageProps<"/packages/[id]">, "params">;
@@ -57,6 +58,12 @@ async function Details({ params }: Props) {
             </ul>
           </section>
         )}
+        <section>
+          <h2 className="mb-4 text-2xl">Reviews</h2>
+          <Suspense fallback={<div className="h-24 animate-pulse rounded-lg bg-muted" />}>
+            <PackageReviews packageId={item._id} />
+          </Suspense>
+        </section>
       </div>
 
       <div className="order-first lg:order-none">

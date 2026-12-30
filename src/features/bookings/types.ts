@@ -46,6 +46,7 @@ export interface BookingDetails extends BookingSummary {
   history: { status: BookingStatus; at: string }[];
   rejectionReason?: string;
   cancellationReason?: string;
+  review?: { rating: number; comment: string; createdAt: string };
 }
 
 export interface Payment {

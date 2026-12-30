@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { FoodImage } from "@/components/food-image";
 import { MenuList } from "@/features/packages/menu-list";
-import { formatBdt, formatDateTime } from "@/lib/format";
+import { Stars } from "@/features/reviews/stars";
+import { formatBdt, formatDate, formatDateTime } from "@/lib/format";
 import { BookingProgress } from "./progress";
 import { BookingBadge, BookingPaymentBadge, isAwaitingPayment } from "./status-badge";
 import type { BookingDetails } from "./types";
@@ -12,7 +13,7 @@ function paymentNote(booking: BookingDetails) {
   return "The full amount is due after the event is marked as completed.";
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+export function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border bg-card p-5 sm:p-6">
       <h2 className="mb-5 text-xl">{title}</h2>
@@ -82,6 +83,17 @@ export function BookingView({ booking, contacts, children }: Props) {
             </div>
             <MenuList items={booking.package.menu} />
           </Panel>
+          {booking.review && (
+            <Panel title="Review">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <Stars rating={booking.review.rating} />
+                <span className="text-sm text-muted-foreground">
+                  {formatDate(booking.review.createdAt)}
+                </span>
+              </div>
+              <p className="mt-3 break-words whitespace-pre-line">{booking.review.comment}</p>
+            </Panel>
+          )}
         </div>
 
         <div className="grid gap-6 max-xl:order-first">
@@ -93,7 +105,10 @@ export function BookingView({ booking, contacts, children }: Props) {
             </p>
             {!isStopped && (
               <div className="mt-5 grid justify-items-start gap-3 border-t border-primary-foreground/25 pt-5">
-                <BookingPaymentBadge booking={booking} />
+                {/* A paid badge has the colour of this panel, so it is turned around */}
+                <div className="[&_.bg-primary]:bg-primary-foreground [&_.bg-primary]:text-primary">
+                  <BookingPaymentBadge booking={booking} />
+                </div>
                 <p className="text-primary-foreground/85">{paymentNote(booking)}</p>
               </div>
             )}
