@@ -3,10 +3,6 @@ import { ApiError, request, type RequestOptions } from "./http";
 
 let cached: { token: string; expiresAt: number } | null = null;
 
-export const clearToken = () => {
-  cached = null;
-};
-
 async function getToken() {
   if (cached && cached.expiresAt - Date.now() > 30_000) return cached.token;
 
@@ -24,7 +20,7 @@ export async function api<T>(path: string, options: Omit<RequestOptions, "token"
   try {
     return await request<T>(path, { ...options, token });
   } catch (error) {
-    if (error instanceof ApiError && error.status === 401) clearToken();
+    if (error instanceof ApiError && error.status === 401) cached = null;
     throw error;
   }
 }

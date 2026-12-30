@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { ArrivalMessage } from "@/components/arrival-message";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -17,10 +18,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${bricolage.variable} ${figtree.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
         {children}
         <Toaster position="top-center" />
+        <ArrivalMessage />
       </body>
     </html>
   );

@@ -1,11 +1,9 @@
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { clearToken } from "@/lib/api";
+import { goWithMessage } from "@/lib/full-navigation";
 import { authClient } from "./client";
 
 export function useSignOut() {
-  const router = useRouter();
   const [isBusy, setIsBusy] = useState(false);
 
   async function signOut() {
@@ -16,10 +14,7 @@ export function useSignOut() {
       toast.error("We could not log you out. Please try again.");
       return;
     }
-    clearToken();
-    toast.success("You are logged out.");
-    router.replace("/");
-    router.refresh();
+    goWithMessage("/", "You are logged out.");
   }
 
   return { signOut, isBusy };

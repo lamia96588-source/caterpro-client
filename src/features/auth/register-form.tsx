@@ -1,17 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
 import { Field } from "@/components/form/field";
 import { SubmitButton } from "@/components/form/submit-button";
-import { clearToken } from "@/lib/api";
+import { goWithMessage } from "@/lib/full-navigation";
 import { authClient } from "./client";
 import { registerSchema, type RegisterValues } from "./schemas";
 
 export function RegisterForm({ next }: { next: string }) {
-  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -34,10 +31,7 @@ export function RegisterForm({ next }: { next: string }) {
       });
       return;
     }
-    clearToken();
-    toast.success("Your account is ready.");
-    router.replace(next);
-    router.refresh();
+    goWithMessage(next, "Your account is ready.");
   }
 
   return (
