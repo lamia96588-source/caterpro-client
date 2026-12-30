@@ -6,10 +6,10 @@ import { Logo } from "@/features/brand/logo";
 
 interface Props {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }
 
-export default function ErrorPage({ error, reset }: Props) {
+export default function ErrorPage({ error, retry }: Props) {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -22,7 +22,7 @@ export default function ErrorPage({ error, reset }: Props) {
         The page could not be shown. Try again, and contact us if it keeps happening.
       </p>
       <div className="flex flex-wrap gap-3">
-        <Button onClick={reset}>Try again</Button>
+        <Button onClick={() => retry()}>Try again</Button>
         {/* A full page load, so a broken state is not carried along */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/" className={buttonVariants({ variant: "outline" })}>
