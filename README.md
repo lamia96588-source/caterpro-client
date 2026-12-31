@@ -13,7 +13,7 @@ packages, book for an event date, and pay after the service is done.
 - **Payment:** one card payment through Stripe, open only after the event is completed.
 - **Reviews:** customers rate a completed event. Reviews show on the package page and the home page.
 - **Notifications:** a bell and toasts for new requests, status changes and payments.
-- **CaterPro Assistant:** a Gemini chatbot that suggests real packages for an event, guest count and budget.
+- **CaterPro Assistant:** a chatbot that suggests real packages for an event, guest count and budget. It uses Gemini when the API has a key, and built-in rules when it does not.
 - **Three dashboards:** Customer, Catering Manager and Admin, each closed to the other roles.
 - **Admin charts:** revenue per month, bookings by status, popular packages and more.
 - **Login:** email and password, or Google.
