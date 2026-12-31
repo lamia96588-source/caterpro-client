@@ -19,6 +19,20 @@ const store = globalThis as typeof globalThis & { mongoClient?: MongoClient };
 const client = (store.mongoClient ??= new MongoClient(required("MONGODB_URI")));
 const db = client.db(process.env.DB_NAME || "caterpro");
 
+/**
+ * Call this before every use of `auth`. The driver keeps a client closed for good when its
+ * first connection fails, and Vercel can cut that one off by pausing the function between
+ * two visits. Costs nothing while the client is connected.
+ */
+export async function connectDb() {
+  try {
+    await client.connect();
+  } catch {
+    // The failed attempt may have started before the pause, so one fresh try is fair
+    await client.connect();
+  }
+}
+
 const baseURL = required("BETTER_AUTH_URL").replace(/\/+$/, "");
 const { GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET } = process.env;
 

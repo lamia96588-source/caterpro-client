@@ -1,4 +1,14 @@
 import { toNextJsHandler } from "better-auth/next-js";
-import { auth } from "@/features/auth/server";
+import { auth, connectDb } from "@/features/auth/server";
 
-export const { GET, POST } = toNextJsHandler(auth);
+const handler = toNextJsHandler(auth);
+
+export async function GET(request: Request) {
+  await connectDb();
+  return handler.GET(request);
+}
+
+export async function POST(request: Request) {
+  await connectDb();
+  return handler.POST(request);
+}

@@ -2,11 +2,13 @@ import "server-only";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import { auth } from "@/features/auth/server";
+import { auth, connectDb } from "@/features/auth/server";
 import { ApiError, request, requestPage } from "./http";
 
 const getToken = cache(async () => {
-  const { token } = await auth.api.getToken({ headers: await headers() });
+  const requestHeaders = await headers();
+  await connectDb();
+  const { token } = await auth.api.getToken({ headers: requestHeaders });
   return token;
 });
 

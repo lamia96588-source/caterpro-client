@@ -3,10 +3,12 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import type { Role } from "./roles";
-import { auth } from "./server";
+import { auth, connectDb } from "./server";
 
 export const getUser = cache(async () => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const requestHeaders = await headers();
+  await connectDb();
+  const session = await auth.api.getSession({ headers: requestHeaders });
   return session?.user ?? null;
 });
 
